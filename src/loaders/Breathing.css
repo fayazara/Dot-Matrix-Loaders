@@ -1,0 +1,36 @@
+.loader-breathing {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  width: 18px;
+  height: 18px;
+}
+
+.loader-breathing .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  animation: breathing 2s ease-in-out infinite;
+}
+
+.loader-breathing.glow .dot {
+  box-shadow:
+    0 0 3px currentColor,
+    0 0 9px currentColor;
+}
+
+.loader-breathing.glow.light .dot {
+  box-shadow:
+    0 0 1px rgb(0 0 0 / 0.2),
+    0 0 0 3px rgb(0 0 0 / 0.04);
+}
+
+@keyframes breathing {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}

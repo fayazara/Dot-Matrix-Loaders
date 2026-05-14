@@ -1,0 +1,105 @@
+.loader-vortex {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  width: 28px;
+  height: 28px;
+}
+
+.loader-vortex .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.05;
+  transform: scale(0.72);
+  transform-origin: center;
+  animation: vortex-pull 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.1s);
+  will-change: opacity, transform;
+}
+
+.loader-vortex.glow .dot {
+  animation-name: vortex-pull-glow;
+  will-change: opacity, transform, box-shadow;
+}
+
+.loader-vortex.glow.light .dot {
+  animation-name: vortex-pull-light-glow;
+}
+
+@keyframes vortex-pull {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.72);
+  }
+  10% {
+    opacity: 0.5;
+    transform: scale(0.92);
+  }
+  18%,
+  26% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  44% {
+    opacity: 0.05;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes vortex-pull-glow {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  10% {
+    opacity: 0.5;
+    transform: scale(0.92);
+    box-shadow: 0 0 3px currentColor;
+  }
+  18%,
+  26% {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow:
+      0 0 4px currentColor,
+      0 0 10px currentColor;
+  }
+  44% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 2px currentColor;
+  }
+}
+
+@keyframes vortex-pull-light-glow {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  10% {
+    opacity: 0.5;
+    transform: scale(0.92);
+    box-shadow:
+      0 0 1px rgb(0 0 0 / 0.2),
+      0 0 0 2px rgb(0 0 0 / 0.04);
+  }
+  18%,
+  26% {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow:
+      0 0 2px rgb(0 0 0 / 0.22),
+      0 0 0 4px rgb(0 0 0 / 0.05);
+  }
+  44% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 1px rgb(0 0 0 / 0.12);
+  }
+}

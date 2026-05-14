@@ -1,0 +1,109 @@
+.loader-dna-helix {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  width: 28px;
+  height: 28px;
+}
+
+.loader-dna-helix .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.05;
+  transform: scale(0.72);
+  transform-origin: center;
+}
+
+.loader-dna-helix .dot.strand {
+  opacity: 0.16;
+  animation: dna-pulse 1.4s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.14s);
+  will-change: opacity, transform;
+}
+
+.loader-dna-helix.glow .dot.strand {
+  animation-name: dna-pulse-glow;
+  will-change: opacity, transform, box-shadow;
+}
+
+.loader-dna-helix.glow.light .dot.strand {
+  animation-name: dna-pulse-light-glow;
+}
+
+@keyframes dna-pulse {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+  }
+  18% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  30%,
+  46% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  66% {
+    opacity: 0.16;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes dna-pulse-glow {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  18% {
+    opacity: 0.55;
+    transform: scale(0.94);
+    box-shadow: 0 0 3px currentColor;
+  }
+  30%,
+  46% {
+    opacity: 1;
+    transform: scale(1.08);
+    box-shadow:
+      0 0 4px currentColor,
+      0 0 10px currentColor;
+  }
+  66% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 2px currentColor;
+  }
+}
+
+@keyframes dna-pulse-light-glow {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  18% {
+    opacity: 0.55;
+    transform: scale(0.94);
+    box-shadow:
+      0 0 1px rgb(0 0 0 / 0.2),
+      0 0 0 2px rgb(0 0 0 / 0.04);
+  }
+  30%,
+  46% {
+    opacity: 1;
+    transform: scale(1.08);
+    box-shadow:
+      0 0 2px rgb(0 0 0 / 0.22),
+      0 0 0 4px rgb(0 0 0 / 0.05);
+  }
+  66% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 1px rgb(0 0 0 / 0.12);
+  }
+}

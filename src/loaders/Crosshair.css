@@ -1,0 +1,109 @@
+.loader-crosshair {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  width: 28px;
+  height: 28px;
+}
+
+.loader-crosshair .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.05;
+  transform: scale(0.72);
+  transform-origin: center;
+}
+
+.loader-crosshair .dot.axis {
+  opacity: 0.16;
+  animation: crosshair-ping 1.4s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.18s);
+  will-change: opacity, transform;
+}
+
+.loader-crosshair.glow .dot.axis {
+  animation-name: crosshair-ping-glow;
+  will-change: opacity, transform, box-shadow;
+}
+
+.loader-crosshair.glow.light .dot.axis {
+  animation-name: crosshair-ping-light-glow;
+}
+
+@keyframes crosshair-ping {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+  }
+  18% {
+    opacity: 0.6;
+    transform: scale(0.94);
+  }
+  30%,
+  46% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  66% {
+    opacity: 0.16;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes crosshair-ping-glow {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  18% {
+    opacity: 0.6;
+    transform: scale(0.94);
+    box-shadow: 0 0 3px currentColor;
+  }
+  30%,
+  46% {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow:
+      0 0 4px currentColor,
+      0 0 10px currentColor;
+  }
+  66% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 2px currentColor;
+  }
+}
+
+@keyframes crosshair-ping-light-glow {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  18% {
+    opacity: 0.6;
+    transform: scale(0.94);
+    box-shadow:
+      0 0 1px rgb(0 0 0 / 0.2),
+      0 0 0 2px rgb(0 0 0 / 0.04);
+  }
+  30%,
+  46% {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow:
+      0 0 2px rgb(0 0 0 / 0.22),
+      0 0 0 4px rgb(0 0 0 / 0.05);
+  }
+  66% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 1px rgb(0 0 0 / 0.12);
+  }
+}

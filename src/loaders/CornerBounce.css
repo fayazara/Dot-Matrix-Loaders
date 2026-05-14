@@ -1,0 +1,45 @@
+.loader-corner-bounce {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  width: 18px;
+  height: 18px;
+}
+
+.loader-corner-bounce .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.08;
+}
+
+.loader-corner-bounce .dot.corner {
+  animation: corner-bounce 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.3s);
+}
+
+.loader-corner-bounce.glow .dot.corner {
+  box-shadow:
+    0 0 3px currentColor,
+    0 0 9px currentColor;
+}
+
+.loader-corner-bounce.glow.light .dot.corner {
+  box-shadow:
+    0 0 1px rgb(0 0 0 / 0.2),
+    0 0 0 3px rgb(0 0 0 / 0.04);
+}
+
+@keyframes corner-bounce {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  15%,
+  30% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}

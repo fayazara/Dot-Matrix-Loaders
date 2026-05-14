@@ -1,0 +1,41 @@
+.loader-spiral {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  width: 18px;
+  height: 18px;
+}
+
+.loader-spiral .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  animation: spiral-pulse 1.8s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.15s);
+}
+
+.loader-spiral.glow .dot {
+  box-shadow:
+    0 0 3px currentColor,
+    0 0 9px currentColor;
+}
+
+.loader-spiral.glow.light .dot {
+  box-shadow:
+    0 0 1px rgb(0 0 0 / 0.2),
+    0 0 0 3px rgb(0 0 0 / 0.04);
+}
+
+@keyframes spiral-pulse {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  20%,
+  35% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.15;
+  }
+}

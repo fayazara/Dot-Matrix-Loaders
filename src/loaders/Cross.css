@@ -1,0 +1,45 @@
+.loader-cross {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  width: 18px;
+  height: 18px;
+}
+
+.loader-cross .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.08;
+}
+
+.loader-cross .dot.cross {
+  animation: cross-pulse 1.4s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.2s);
+}
+
+.loader-cross.glow .dot.cross {
+  box-shadow:
+    0 0 3px currentColor,
+    0 0 9px currentColor;
+}
+
+.loader-cross.glow.light .dot.cross {
+  box-shadow:
+    0 0 1px rgb(0 0 0 / 0.2),
+    0 0 0 3px rgb(0 0 0 / 0.04);
+}
+
+@keyframes cross-pulse {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  30%,
+  50% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.15;
+  }
+}

@@ -1,0 +1,41 @@
+.loader-diamond {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  width: 18px;
+  height: 18px;
+}
+
+.loader-diamond .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  animation: diamond-expand 1.4s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.2s);
+}
+
+.loader-diamond.glow .dot {
+  box-shadow:
+    0 0 3px currentColor,
+    0 0 9px currentColor;
+}
+
+.loader-diamond.glow.light .dot {
+  box-shadow:
+    0 0 1px rgb(0 0 0 / 0.2),
+    0 0 0 3px rgb(0 0 0 / 0.04);
+}
+
+@keyframes diamond-expand {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  30%,
+  50% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.15;
+  }
+}

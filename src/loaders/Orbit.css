@@ -1,0 +1,138 @@
+.loader-orbit {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  width: 28px;
+  height: 28px;
+}
+
+.loader-orbit .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: center;
+}
+
+.loader-orbit .dot.center {
+  opacity: 0.55;
+  transform: scale(1);
+  animation: orbit-center-pulse 2s ease-in-out infinite;
+}
+
+.loader-orbit .dot.ring {
+  animation: orbit-chase 2.2s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.1s);
+  will-change: opacity, transform;
+}
+
+.loader-orbit.glow .dot.ring {
+  animation-name: orbit-chase-glow;
+  will-change: opacity, transform, box-shadow;
+}
+
+.loader-orbit.glow .dot.center {
+  box-shadow:
+    0 0 4px currentColor,
+    0 0 10px currentColor;
+}
+
+.loader-orbit.glow.light .dot.ring {
+  animation-name: orbit-chase-light-glow;
+}
+
+.loader-orbit.glow.light .dot.center {
+  box-shadow:
+    0 0 2px rgb(0 0 0 / 0.22),
+    0 0 0 4px rgb(0 0 0 / 0.05);
+}
+
+@keyframes orbit-center-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes orbit-chase {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.72);
+  }
+  8% {
+    opacity: 0.4;
+    transform: scale(0.88);
+  }
+  14%,
+  22% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  36% {
+    opacity: 0.05;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes orbit-chase-glow {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  8% {
+    opacity: 0.4;
+    transform: scale(0.88);
+    box-shadow: 0 0 3px currentColor;
+  }
+  14%,
+  22% {
+    opacity: 1;
+    transform: scale(1.12);
+    box-shadow:
+      0 0 4px currentColor,
+      0 0 10px currentColor;
+  }
+  36% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 2px currentColor;
+  }
+}
+
+@keyframes orbit-chase-light-glow {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  8% {
+    opacity: 0.4;
+    transform: scale(0.88);
+    box-shadow:
+      0 0 1px rgb(0 0 0 / 0.2),
+      0 0 0 2px rgb(0 0 0 / 0.04);
+  }
+  14%,
+  22% {
+    opacity: 1;
+    transform: scale(1.12);
+    box-shadow:
+      0 0 2px rgb(0 0 0 / 0.22),
+      0 0 0 4px rgb(0 0 0 / 0.05);
+  }
+  36% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 1px rgb(0 0 0 / 0.12);
+  }
+}

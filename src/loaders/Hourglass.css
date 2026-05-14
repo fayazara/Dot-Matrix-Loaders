@@ -1,0 +1,109 @@
+.loader-hourglass {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  width: 28px;
+  height: 28px;
+}
+
+.loader-hourglass .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.05;
+  transform: scale(0.72);
+  transform-origin: center;
+}
+
+.loader-hourglass .dot.active {
+  opacity: 0.16;
+  animation: hourglass-fall 1.8s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.18s);
+  will-change: opacity, transform;
+}
+
+.loader-hourglass.glow .dot.active {
+  animation-name: hourglass-fall-glow;
+  will-change: opacity, transform, box-shadow;
+}
+
+.loader-hourglass.glow.light .dot.active {
+  animation-name: hourglass-fall-light-glow;
+}
+
+@keyframes hourglass-fall {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+  }
+  15% {
+    opacity: 0.6;
+    transform: scale(0.94);
+  }
+  28%,
+  42% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  64% {
+    opacity: 0.16;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes hourglass-fall-glow {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  15% {
+    opacity: 0.6;
+    transform: scale(0.94);
+    box-shadow: 0 0 3px currentColor;
+  }
+  28%,
+  42% {
+    opacity: 1;
+    transform: scale(1.08);
+    box-shadow:
+      0 0 4px currentColor,
+      0 0 10px currentColor;
+  }
+  64% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 2px currentColor;
+  }
+}
+
+@keyframes hourglass-fall-light-glow {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  15% {
+    opacity: 0.6;
+    transform: scale(0.94);
+    box-shadow:
+      0 0 1px rgb(0 0 0 / 0.2),
+      0 0 0 2px rgb(0 0 0 / 0.04);
+  }
+  28%,
+  42% {
+    opacity: 1;
+    transform: scale(1.08);
+    box-shadow:
+      0 0 2px rgb(0 0 0 / 0.22),
+      0 0 0 4px rgb(0 0 0 / 0.05);
+  }
+  64% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 1px rgb(0 0 0 / 0.12);
+  }
+}

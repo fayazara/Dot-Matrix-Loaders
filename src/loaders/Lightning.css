@@ -1,0 +1,109 @@
+.loader-lightning {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  width: 28px;
+  height: 28px;
+}
+
+.loader-lightning .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.05;
+  transform: scale(0.72);
+  transform-origin: center;
+}
+
+.loader-lightning .dot.bolt {
+  opacity: 0.16;
+  animation: lightning-strike 1s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.08s);
+  will-change: opacity, transform;
+}
+
+.loader-lightning.glow .dot.bolt {
+  animation-name: lightning-strike-glow;
+  will-change: opacity, transform, box-shadow;
+}
+
+.loader-lightning.glow.light .dot.bolt {
+  animation-name: lightning-strike-light-glow;
+}
+
+@keyframes lightning-strike {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+  }
+  10% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+  18%,
+  30% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  50% {
+    opacity: 0.16;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes lightning-strike-glow {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  10% {
+    opacity: 0.8;
+    transform: scale(1.05);
+    box-shadow: 0 0 4px currentColor;
+  }
+  18%,
+  30% {
+    opacity: 1;
+    transform: scale(1.2);
+    box-shadow:
+      0 0 6px currentColor,
+      0 0 14px currentColor;
+  }
+  50% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 2px currentColor;
+  }
+}
+
+@keyframes lightning-strike-light-glow {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  10% {
+    opacity: 0.8;
+    transform: scale(1.05);
+    box-shadow:
+      0 0 1px rgb(0 0 0 / 0.2),
+      0 0 0 2px rgb(0 0 0 / 0.04);
+  }
+  18%,
+  30% {
+    opacity: 1;
+    transform: scale(1.2);
+    box-shadow:
+      0 0 3px rgb(0 0 0 / 0.25),
+      0 0 0 5px rgb(0 0 0 / 0.06);
+  }
+  50% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 1px rgb(0 0 0 / 0.12);
+  }
+}

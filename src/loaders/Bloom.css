@@ -1,0 +1,105 @@
+.loader-bloom {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  width: 28px;
+  height: 28px;
+}
+
+.loader-bloom .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.05;
+  transform: scale(0.72);
+  transform-origin: center;
+  animation: bloom-open 1.6s ease-out infinite;
+  animation-delay: calc(var(--d) * 0.22s);
+  will-change: opacity, transform;
+}
+
+.loader-bloom.glow .dot {
+  animation-name: bloom-open-glow;
+  will-change: opacity, transform, box-shadow;
+}
+
+.loader-bloom.glow.light .dot {
+  animation-name: bloom-open-light-glow;
+}
+
+@keyframes bloom-open {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.72);
+  }
+  22% {
+    opacity: 0.7;
+    transform: scale(0.96);
+  }
+  36%,
+  48% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+  72% {
+    opacity: 0.05;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes bloom-open-glow {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  22% {
+    opacity: 0.7;
+    transform: scale(0.96);
+    box-shadow: 0 0 3px currentColor;
+  }
+  36%,
+  48% {
+    opacity: 1;
+    transform: scale(1.14);
+    box-shadow:
+      0 0 5px currentColor,
+      0 0 12px currentColor;
+  }
+  72% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 2px currentColor;
+  }
+}
+
+@keyframes bloom-open-light-glow {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  22% {
+    opacity: 0.7;
+    transform: scale(0.96);
+    box-shadow:
+      0 0 1px rgb(0 0 0 / 0.2),
+      0 0 0 2px rgb(0 0 0 / 0.04);
+  }
+  36%,
+  48% {
+    opacity: 1;
+    transform: scale(1.14);
+    box-shadow:
+      0 0 2px rgb(0 0 0 / 0.22),
+      0 0 0 4px rgb(0 0 0 / 0.05);
+  }
+  72% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 1px rgb(0 0 0 / 0.12);
+  }
+}

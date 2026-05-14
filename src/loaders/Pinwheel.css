@@ -1,0 +1,46 @@
+.loader-pinwheel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  width: 18px;
+  height: 18px;
+}
+
+.loader-pinwheel .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  animation: pinwheel-rotate 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.12s);
+}
+
+.loader-pinwheel .dot.center {
+  opacity: 0.6;
+  animation: none;
+}
+
+.loader-pinwheel.glow .dot {
+  box-shadow:
+    0 0 3px currentColor,
+    0 0 9px currentColor;
+}
+
+.loader-pinwheel.glow.light .dot {
+  box-shadow:
+    0 0 1px rgb(0 0 0 / 0.2),
+    0 0 0 3px rgb(0 0 0 / 0.04);
+}
+
+@keyframes pinwheel-rotate {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  15%,
+  30% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.15;
+  }
+}

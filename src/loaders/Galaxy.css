@@ -1,0 +1,109 @@
+.loader-galaxy {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  width: 28px;
+  height: 28px;
+}
+
+.loader-galaxy .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.05;
+  transform: scale(0.72);
+  transform-origin: center;
+}
+
+.loader-galaxy .dot.arm {
+  opacity: 0.16;
+  animation: galaxy-swirl 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.14s);
+  will-change: opacity, transform;
+}
+
+.loader-galaxy.glow .dot.arm {
+  animation-name: galaxy-swirl-glow;
+  will-change: opacity, transform, box-shadow;
+}
+
+.loader-galaxy.glow.light .dot.arm {
+  animation-name: galaxy-swirl-light-glow;
+}
+
+@keyframes galaxy-swirl {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+  }
+  16% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  28%,
+  42% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  64% {
+    opacity: 0.16;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes galaxy-swirl-glow {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  16% {
+    opacity: 0.55;
+    transform: scale(0.92);
+    box-shadow: 0 0 3px currentColor;
+  }
+  28%,
+  42% {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow:
+      0 0 4px currentColor,
+      0 0 10px currentColor;
+  }
+  64% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 2px currentColor;
+  }
+}
+
+@keyframes galaxy-swirl-light-glow {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  16% {
+    opacity: 0.55;
+    transform: scale(0.92);
+    box-shadow:
+      0 0 1px rgb(0 0 0 / 0.2),
+      0 0 0 2px rgb(0 0 0 / 0.04);
+  }
+  28%,
+  42% {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow:
+      0 0 2px rgb(0 0 0 / 0.22),
+      0 0 0 4px rgb(0 0 0 / 0.05);
+  }
+  64% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 1px rgb(0 0 0 / 0.12);
+  }
+}

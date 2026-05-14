@@ -1,0 +1,41 @@
+.loader-blink-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  width: 18px;
+  height: 18px;
+}
+
+.loader-blink-columns .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  animation: blink-cols-pulse 1.2s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.25s);
+}
+
+.loader-blink-columns.glow .dot {
+  box-shadow:
+    0 0 3px currentColor,
+    0 0 9px currentColor;
+}
+
+.loader-blink-columns.glow.light .dot {
+  box-shadow:
+    0 0 1px rgb(0 0 0 / 0.2),
+    0 0 0 3px rgb(0 0 0 / 0.04);
+}
+
+@keyframes blink-cols-pulse {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  25%,
+  45% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.15;
+  }
+}

@@ -1,0 +1,53 @@
+.loader-checkerboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  width: 18px;
+  height: 18px;
+}
+
+.loader-checkerboard .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.loader-checkerboard .dot.even {
+  animation: checker-a 1.2s ease-in-out infinite;
+}
+
+.loader-checkerboard .dot.odd {
+  animation: checker-b 1.2s ease-in-out infinite;
+}
+
+.loader-checkerboard.glow .dot {
+  box-shadow:
+    0 0 3px currentColor,
+    0 0 9px currentColor;
+}
+
+.loader-checkerboard.glow.light .dot {
+  box-shadow:
+    0 0 1px rgb(0 0 0 / 0.2),
+    0 0 0 3px rgb(0 0 0 / 0.04);
+}
+
+@keyframes checker-a {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes checker-b {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}

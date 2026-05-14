@@ -1,0 +1,105 @@
+.loader-ripple {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  width: 28px;
+  height: 28px;
+}
+
+.loader-ripple .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.05;
+  transform: scale(0.72);
+  transform-origin: center;
+  animation: ripple-expand 1.8s ease-out infinite;
+  animation-delay: calc(var(--d) * 0.18s);
+  will-change: opacity, transform;
+}
+
+.loader-ripple.glow .dot {
+  animation-name: ripple-expand-glow;
+  will-change: opacity, transform, box-shadow;
+}
+
+.loader-ripple.glow.light .dot {
+  animation-name: ripple-expand-light-glow;
+}
+
+@keyframes ripple-expand {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.72);
+  }
+  20% {
+    opacity: 0.7;
+    transform: scale(0.96);
+  }
+  35%,
+  45% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  70% {
+    opacity: 0.05;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes ripple-expand-glow {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  20% {
+    opacity: 0.7;
+    transform: scale(0.96);
+    box-shadow: 0 0 3px currentColor;
+  }
+  35%,
+  45% {
+    opacity: 1;
+    transform: scale(1.12);
+    box-shadow:
+      0 0 4px currentColor,
+      0 0 10px currentColor;
+  }
+  70% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 2px currentColor;
+  }
+}
+
+@keyframes ripple-expand-light-glow {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  20% {
+    opacity: 0.7;
+    transform: scale(0.96);
+    box-shadow:
+      0 0 1px rgb(0 0 0 / 0.2),
+      0 0 0 2px rgb(0 0 0 / 0.04);
+  }
+  35%,
+  45% {
+    opacity: 1;
+    transform: scale(1.12);
+    box-shadow:
+      0 0 2px rgb(0 0 0 / 0.22),
+      0 0 0 4px rgb(0 0 0 / 0.05);
+  }
+  70% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 1px rgb(0 0 0 / 0.12);
+  }
+}

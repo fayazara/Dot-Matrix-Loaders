@@ -1,0 +1,109 @@
+.loader-meteor {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  width: 28px;
+  height: 28px;
+}
+
+.loader-meteor .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.05;
+  transform: scale(0.72);
+  transform-origin: center;
+}
+
+.loader-meteor .dot.trail {
+  opacity: 0.16;
+  animation: meteor-fall 1.2s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.1s);
+  will-change: opacity, transform;
+}
+
+.loader-meteor.glow .dot.trail {
+  animation-name: meteor-fall-glow;
+  will-change: opacity, transform, box-shadow;
+}
+
+.loader-meteor.glow.light .dot.trail {
+  animation-name: meteor-fall-light-glow;
+}
+
+@keyframes meteor-fall {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+  }
+  14% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  24%,
+  36% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  56% {
+    opacity: 0.16;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes meteor-fall-glow {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  14% {
+    opacity: 0.7;
+    transform: scale(1);
+    box-shadow: 0 0 3px currentColor;
+  }
+  24%,
+  36% {
+    opacity: 1;
+    transform: scale(1.18);
+    box-shadow:
+      0 0 5px currentColor,
+      0 0 12px currentColor;
+  }
+  56% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 2px currentColor;
+  }
+}
+
+@keyframes meteor-fall-light-glow {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  14% {
+    opacity: 0.7;
+    transform: scale(1);
+    box-shadow:
+      0 0 1px rgb(0 0 0 / 0.2),
+      0 0 0 2px rgb(0 0 0 / 0.04);
+  }
+  24%,
+  36% {
+    opacity: 1;
+    transform: scale(1.18);
+    box-shadow:
+      0 0 2px rgb(0 0 0 / 0.22),
+      0 0 0 4px rgb(0 0 0 / 0.05);
+  }
+  56% {
+    opacity: 0.16;
+    transform: scale(0.72);
+    box-shadow: 0 0 1px rgb(0 0 0 / 0.12);
+  }
+}

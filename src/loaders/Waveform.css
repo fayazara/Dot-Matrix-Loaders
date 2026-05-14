@@ -1,0 +1,105 @@
+.loader-waveform {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  width: 28px;
+  height: 28px;
+}
+
+.loader-waveform .dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.05;
+  transform: scale(0.72);
+  transform-origin: center;
+  animation: waveform-bounce 2s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 0.08s);
+  will-change: opacity, transform;
+}
+
+.loader-waveform.glow .dot {
+  animation-name: waveform-bounce-glow;
+  will-change: opacity, transform, box-shadow;
+}
+
+.loader-waveform.glow.light .dot {
+  animation-name: waveform-bounce-light-glow;
+}
+
+@keyframes waveform-bounce {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.72);
+  }
+  16% {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+  26%,
+  36% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  56% {
+    opacity: 0.05;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes waveform-bounce-glow {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  16% {
+    opacity: 0.6;
+    transform: scale(0.95);
+    box-shadow: 0 0 3px currentColor;
+  }
+  26%,
+  36% {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow:
+      0 0 4px currentColor,
+      0 0 10px currentColor;
+  }
+  56% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 2px currentColor;
+  }
+}
+
+@keyframes waveform-bounce-light-glow {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 0 currentColor;
+  }
+  16% {
+    opacity: 0.6;
+    transform: scale(0.95);
+    box-shadow:
+      0 0 1px rgb(0 0 0 / 0.2),
+      0 0 0 2px rgb(0 0 0 / 0.04);
+  }
+  26%,
+  36% {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow:
+      0 0 2px rgb(0 0 0 / 0.22),
+      0 0 0 4px rgb(0 0 0 / 0.05);
+  }
+  56% {
+    opacity: 0.05;
+    transform: scale(0.72);
+    box-shadow: 0 0 1px rgb(0 0 0 / 0.12);
+  }
+}
